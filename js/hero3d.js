@@ -29,7 +29,7 @@ const SLOTS = [
 ];
 const CHICK_END = [new THREE.Vector3(0.5, 0, 0.82), new THREE.Vector3(0.0, 0, 1.0), new THREE.Vector3(0.86, 0, 1.12)];
 
-export function initHero({ canvas, section, onStage, capture = false }) {
+export function initHero({ canvas, section, onStage, capture = false, layout = "hero" }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: capture });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -76,8 +76,9 @@ export function initHero({ canvas, section, onStage, capture = false }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, capture ? 2 : 1.6));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    if (portrait) { frame.x = 0.5; frame.y = 0.68; frame.dist = 9.6; camera.fov = 30; }
+    if (portrait) { frame.x = 0.5; frame.y = layout === "stage" ? 0.5 : 0.68; frame.dist = 9.6; camera.fov = 30; }
     else if (mobile) { frame.x = 0.5; frame.y = 0.6; frame.dist = 8.4; camera.fov = 30; }
+    else if (layout === "stage") { frame.x = 0.5; frame.y = 0.55; frame.dist = 8.2; camera.fov = 30; }
     else { frame.x = 0.69; frame.y = 0.5; frame.dist = 9.1; camera.fov = 30; }
     camera.setViewOffset(W, H, -(frame.x - 0.5) * W, -(frame.y - 0.5) * H, W, H);
     camera.updateProjectionMatrix();
@@ -256,15 +257,20 @@ export function initHero({ canvas, section, onStage, capture = false }) {
     lastStage = stage;
   }
 
+  // capture-only camera direction (trailer): multipliers/offsets on top of the scripted move
+  const cam = { dist: 1, orbit: 0, height: 0.3, tx: 0, ty: 0, tz: 0, lock: null, fy: null };
   function cameraState(t, dt) {
     const inc = seg(t, T.incubate[0] - 0.5, T.incubate[1] + 0.4);
     const end = seg(t, T.hopOff[0], T.out[2] + 0.6);
     camTarget.set(lerp(-0.15, 0.42, easeInOut(end)) + lerp(-1.5, 0, easeInOut(seg(t, 0.2, 4.4))), 0.42, lerp(0.05, 0.45, easeInOut(end)));
     const dolly = 1 - bump(inc) * 0.14 - easeInOut(seg(t, 13, 16)) * 0.06;
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3); mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
-    const d = frame.dist * dolly;
-    const orbit = Math.sin(t * 0.21) * 0.08 + mouse.x * 0.22;
-    camera.position.set(camTarget.x + Math.sin(orbit) * d, camTarget.y + d * 0.3 - mouse.y * 0.6, camTarget.z + Math.cos(orbit) * d);
+    if (cam.lock) camTarget.set(cam.lock[0], cam.lock[1], cam.lock[2]);
+    camTarget.x += cam.tx; camTarget.y += cam.ty; camTarget.z += cam.tz;
+    if (cam.fy != null) camera.setViewOffset(W, H, -(frame.x - 0.5) * W, -(cam.fy - 0.5) * H, W, H);
+    const d = frame.dist * dolly * cam.dist;
+    const orbit = Math.sin(t * 0.21) * 0.08 + mouse.x * 0.22 + cam.orbit;
+    camera.position.set(camTarget.x + Math.sin(orbit) * d, camTarget.y + d * cam.height - mouse.y * 0.6, camTarget.z + Math.cos(orbit) * d);
     camera.lookAt(camTarget);
   }
 
@@ -289,5 +295,5 @@ export function initHero({ canvas, section, onStage, capture = false }) {
   if ("IntersectionObserver" in window && !capture) new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 }).observe(section);
   raf = requestAnimationFrame(tick);
   render(performance.now());
-  return { renderer, scene, camera, resize, seek: (s) => (offset = s - (performance.now() - t0) / 1000) };
+  return { renderer, scene, camera, resize, cam, seek: (s) => (offset = s - (performance.now() - t0) / 1000) };
 }

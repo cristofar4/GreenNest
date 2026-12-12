@@ -114,7 +114,7 @@ links.forEach((l) => {
 $(".navlinks").addEventListener("pointerleave", () => moveYolk(activeLink));
 
 function setActive(section) {
-  const map = { home: "home", about: "about", services: "services", eggs: "services", technology: "technology", process: "technology", testimonials: "about", pricing: "pricing", gallery: "gallery", faq: "contact", contact: "contact" };
+  const map = { home: "home", about: "about", lifecycle: "about", services: "services", eggs: "services", technology: "technology", process: "technology", testimonials: "about", pricing: "pricing", gallery: "gallery", faq: "contact", contact: "contact" };
   const target = links.find((l) => l.dataset.section === map[section]);
   if (target && target !== activeLink) {
     activeLink = target;
@@ -277,13 +277,13 @@ if (FINE && !CAPTURE) {
 } else $(".cursor").remove();
 
 // ---------------------------------------------------------
-// HERO 3D + lifecycle UI
+// LIFE CYCLE 3D + lifecycle UI
 // ---------------------------------------------------------
 const steps = $$("#lifeSteps li"), dayEl = $("#lifeDay");
 let lastDay = -1;
 try {
   GN.hero = initHero({
-    canvas: $("#heroCanvas"), section: $("#home"), capture: CAPTURE,
+    canvas: $("#heroCanvas"), section: $("#lifeStage"), capture: CAPTURE, layout: "stage",
     onStage: ({ stage, progress, day }) => {
       steps.forEach((li, i) => {
         li.classList.toggle("is-active", i === stage);
@@ -293,7 +293,55 @@ try {
       if (day !== lastDay) { dayEl.textContent = `Day ${String(day).padStart(2, "0")}`; lastDay = day; }
     },
   });
-} catch (err) { console.warn("WebGL unavailable", err); $("#home").classList.add("no-webgl"); }
+} catch (err) { console.warn("WebGL unavailable", err); $("#lifecycle").classList.add("no-webgl"); }
+
+// ---------------------------------------------------------
+// HERO photo: push-in, breathing, scroll + mouse parallax, light motes
+// ---------------------------------------------------------
+const heroImg = $(".hero__photo img");
+const heroScale = () => (innerWidth > 1100 ? 1.2 : 1.04);
+function breatheHero() {
+  gsap.set(heroImg, { clearProps: "filter" });
+  if (REDUCED) return;
+  gsap.to(heroImg, { scale: () => heroScale() * 1.05, duration: 16, ease: "sine.inOut", yoyo: true, repeat: -1 });
+}
+gsap.to(".hero__photo", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+gsap.to(".hero__copy", { yPercent: -10, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "40% top", end: "bottom top", scrub: true } });
+if (!REDUCED && matchMedia("(pointer: fine)").matches) {
+  const px = gsap.quickTo(".hero__photo picture", "x", { duration: 1.4, ease: "power3.out" });
+  const py = gsap.quickTo(".hero__photo picture", "y", { duration: 1.4, ease: "power3.out" });
+  const gx = gsap.quickTo(".hero__tag", "x", { duration: 1.2, ease: "power3.out" });
+  $(".hero").addEventListener("pointermove", (e) => { const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5; px(-nx * 14); py(-ny * 10); gx(nx * 10); });
+}
+(() => {
+  const cv = $("#heroMotes"), ctx = cv.getContext("2d");
+  if (!ctx || REDUCED) return;
+  let W = 0, H = 0, dpr = 1, on = true;
+  const N = innerWidth < 720 ? 26 : 56;
+  const motes = Array.from({ length: N }, (_, i) => ({ x: Math.random(), y: Math.random(), z: Math.random(), s: 0.4 + Math.random(), ph: Math.random() * 6.28 }));
+  const size = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+  size(); addEventListener("resize", size);
+  ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", onToggle: (s) => (on = s.isActive) });
+  gsap.ticker.add((time, dt) => {
+    if (!on) return;
+    const k = Math.min(dt, 50) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (const m of motes) {
+      m.y -= k * (0.012 + m.z * 0.03); m.x += k * (0.006 + Math.sin(time * 0.6 + m.ph) * 0.01);
+      if (m.y < -0.05) { m.y = 1.05; m.x = 0.3 + Math.random() * 0.75; }
+      if (m.x > 1.05) m.x = -0.05;
+      const r = (1 + m.z * 5) * m.s, a = (0.12 + 0.35 * (1 - m.z)) * (0.6 + 0.4 * Math.sin(time * 1.3 + m.ph)) * Math.min(1, m.x * 2.2);
+      const x = m.x * W, y = m.y * H, g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4);
+      g.addColorStop(0, `rgba(255,226,150,${a})`); g.addColorStop(0.4, `rgba(255,190,90,${a * 0.45})`); g.addColorStop(1, "rgba(255,170,60,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 6.283); ctx.fill();
+    }
+  });
+})();
+
+// Life-cycle stage: cinematic widen on scroll
+gsap.fromTo(".life__stage", { clipPath: "inset(10% 7% 10% 7% round 48px)" }, { clipPath: "inset(0% 0% 0% 0% round 36px)", ease: "none", scrollTrigger: { trigger: ".life__stage", start: "top 92%", end: "top 30%", scrub: true } });
+gsap.from(".life__stage .lifecycle", { y: 40, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".life__stage", start: "top 60%" } });
 
 // ---------------------------------------------------------
 // Preloader → intro
@@ -310,13 +358,14 @@ function intro() {
     .to(".preloader__bottom", { y: 30, opacity: 0, duration: 0.5, ease: "power2.in" }, "<0.15")
     .to(".preloader__yolk", { scale: 40, duration: 0.9, ease: "expo.in" }, ">-0.05")
     .to(pre, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, ">-0.25")
+    .fromTo(heroImg, { scale: () => heroScale() * 1.16, filter: "saturate(1.06) contrast(1.05) blur(10px) brightness(.55)" }, { scale: () => heroScale(), filter: "saturate(1.06) contrast(1.05) blur(0px) brightness(1)", duration: 2.6, ease: "expo.out", onComplete: breatheHero }, "<0.1")
     .add(() => { document.body.classList.remove("is-loading"); lenis?.start(); }, "<0.2")
     .from(".nestbar__shell", { y: -100, opacity: 0, duration: 1.2 }, "<0.25")
     .from(".hero__eyebrow", { y: 20, opacity: 0 }, "<0.1")
     .from(".hero__title .word", { yPercent: 115, rotate: 4, duration: 1.3, stagger: 0.07 }, "<0.05")
     .from(".hero__lead", { y: 26, opacity: 0 }, "<0.45")
     .from(".hero__ctas > *", { y: 26, opacity: 0, stagger: 0.08 }, "<0.08")
-    .from(".lifecycle", { x: 40, opacity: 0 }, "<0.1")
+    .from(".hero__tag", { x: 30, opacity: 0, duration: 1.2 }, "<0.1")
     .from(".hero__script", { opacity: 0, rotate: -20, scale: 0.8 }, "<0.1")
     .from(".stat", { y: 40, opacity: 0, stagger: 0.08 }, "<0.05")
     .add(countUp, "<");

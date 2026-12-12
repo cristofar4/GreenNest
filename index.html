@@ -158,9 +158,17 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" data-label="Poultry Farm">
-      <div class="hero__sky" aria-hidden="true"><span class="hero__sun"></span><span class="hero__stars"></span></div>
-      <canvas class="hero__canvas" id="heroCanvas" aria-label="3D animation: a hen walks to her nest, lays eggs, and the eggs hatch into chicks"></canvas>
+      <div class="hero__photo">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero-sm.jpg" />
+          <img src="assets/img/hero.jpg" alt="A mother hen walking with her chicks across a sunlit farmyard" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <span class="hero__rays" aria-hidden="true"></span>
+      <span class="hero__glow" aria-hidden="true"></span>
+      <canvas class="hero__motes" id="heroMotes" aria-hidden="true"></canvas>
       <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__tag" aria-hidden="true"><span class="hero__tag-dot"></span><b>Free-range flock</b><small>Mother hen &amp; 6 healthy chicks</small></div>
 
       <div class="container hero__inner">
         <div class="hero__copy">
@@ -184,18 +192,6 @@
           </div>
         </div>
 
-        <div class="lifecycle" aria-label="Life cycle animation stages">
-          <div class="lifecycle__head">
-            <span class="lifecycle__title">Life cycle</span>
-            <span class="lifecycle__day" id="lifeDay">Day 00</span>
-          </div>
-          <ol class="lifecycle__steps" id="lifeSteps">
-            <li class="is-active"><i>01</i><span>Arrive</span><b><s></s></b></li>
-            <li><i>02</i><span>Lay</span><b><s></s></b></li>
-            <li><i>03</i><span>Hatch</span><b><s></s></b></li>
-            <li><i>04</i><span>Thrive</span><b><s></s></b></li>
-          </ol>
-        </div>
 
         <p class="hero__script" aria-hidden="true">Farm Fresh.<br/>Always!</p>
       </div>
@@ -315,6 +311,37 @@
           <div class="about__ctas reveal-up">
             <a href="#technology" class="btn btn--outline magnetic" data-cursor="Read">Learn More<svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
             <p class="about__sig">Good food,<br/>good health.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIFE CYCLE (3D) ============ -->
+    <section class="section life" id="lifecycle" data-label="Life Cycle">
+      <div class="container">
+        <div class="life__head">
+          <div>
+            <span class="eyebrow reveal-up">From nest to new life</span>
+            <h2 class="h2 split">Watch Life <em>Hatch</em></h2>
+          </div>
+          <p class="lead reveal-up">Every bird on our farm starts here: a calm nest, 21 days of patient care, then a healthy hatch. Here is the whole cycle, rendered live in 3D.</p>
+        </div>
+        <div class="life__stage" id="lifeStage">
+          <div class="life__sky" aria-hidden="true"><span class="life__sun"></span><span class="life__stars"></span></div>
+          <canvas class="life__canvas" id="heroCanvas" aria-label="3D animation: a hen walks to her nest, lays eggs, and the eggs hatch into chicks"></canvas>
+          <div class="life__vignette" aria-hidden="true"></div>
+          <span class="life__live"><i></i>Live 3D</span>
+          <div class="lifecycle" aria-label="Life cycle animation stages">
+            <div class="lifecycle__head">
+              <span class="lifecycle__title">Life cycle</span>
+              <span class="lifecycle__day" id="lifeDay">Day 00</span>
+            </div>
+            <ol class="lifecycle__steps" id="lifeSteps">
+              <li class="is-active"><i>01</i><span>Arrive</span><b><s></s></b></li>
+              <li><i>02</i><span>Lay</span><b><s></s></b></li>
+              <li><i>03</i><span>Hatch</span><b><s></s></b></li>
+              <li><i>04</i><span>Thrive</span><b><s></s></b></li>
+            </ol>
           </div>
         </div>
       </div>
