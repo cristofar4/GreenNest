@@ -341,13 +341,13 @@ function onReel() {
 const [s1, s2, s3] = shots, [f1, f2, f3] = frames;
 const night = $(".reel__night", reelEl), flash = $(".reel__flash", reelEl);
 const warm = $(".reel__warm", reelEl), burst = $(".reel__burst", reelEl);
-const crack1 = $$(".reel__crack .c1", reelEl), crack2 = $$(".reel__crack .c2", reelEl);
+const crack1 = $$(".reel__crack .c1", reelEl), crack2 = $$(".reel__crack .c2", reelEl), pip = $(".reel__crack .pip", reelEl);
 const reel = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: "none" }, onUpdate: onReel });
 const shake = (at, n = 6, amp = 3) => { for (let k = 0; k < n; k++) reel.to(f2, { x: k % 2 ? -amp : amp, y: k % 3 ? amp * 0.4 : -amp * 0.4, duration: 0.045 }, at + k * 0.045); reel.to(f2, { x: 0, y: 0, duration: 0.06 }, at + n * 0.045); };
 reel
   // 01 Arrive
   .set(s1, { autoAlpha: 1, zIndex: 3 }, 0).set([s2, s3], { autoAlpha: 0 }, 0)
-  .set([crack1, crack2], { strokeDashoffset: 1 }, 0).set(burst, { scale: 0, opacity: 0 }, 0).set(warm, { opacity: 0 }, 0)
+  .set([crack1, crack2], { strokeDashoffset: 1 }, 0).set(pip, { scale: 0, transformOrigin: "50% 50%" }, 0).set(burst, { scale: 0, opacity: 0 }, 0).set(warm, { opacity: 0 }, 0)
   .fromTo(f1, { scale: 1 }, { scale: 1.14, duration: 6.6, ease: "sine.inOut" }, 0)
   // 02 Lay: an egg-shaped iris opens onto the nest
   .set(s2, { autoAlpha: 1, zIndex: 4, clipPath: () => `ellipse(0% 0% at ${s2._fx}% ${s2._fy}%)` }, 5.0)
@@ -362,11 +362,13 @@ for (let k = 0; k < 3; k++) reel.to(night, { opacity: 0.62, duration: 0.6, ease:
 // 03 Hatch: the shell cracks, then bursts into light
 shake(10.6, 6, 2.5);
 reel
+  .to(pip, { scale: 1, duration: 0.12, ease: "back.out(3)" }, 10.62)
   .to(crack1, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 10.7)
   .to(f2, { scale: 1.7, duration: 2.2, ease: "power1.in" }, 10.8)
   .to(warm, { opacity: 0.4, duration: 0.6 }, 10.8);
 shake(11.45, 8, 3.5);
 reel
+  .to(pip, { scale: 1.35, duration: 0.14, ease: "back.out(2.5)" }, 11.47)
   .to(crack2, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 11.5);
 shake(12.05, 10, 4.5);
 reel
