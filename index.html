@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GreenNest Poultry Farm — Healthy Birds. Fresh Eggs. Better Tomorrow.</title>
+  <meta name="description" content="GreenNest is a smart, biosecure poultry farm in Nigeria. Fresh chicken, premium eggs, quality feeds and vaccinated day-old chicks — delivered nationwide." />
+  <meta name="theme-color" content="#06110D" />
+  <meta property="og:title" content="GreenNest Poultry Farm" />
+  <meta property="og:description" content="Healthy birds. Fresh eggs. Better tomorrow." />
+  <meta property="og:image" content="assets/img/og.jpg" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.min.js" } }</script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__egg">
+      <svg viewBox="0 0 120 150" class="preloader__svg">
+        <defs>
+          <linearGradient id="pl-shell" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF6E4"/><stop offset="1" stop-color="#E9D7B4"/>
+          </linearGradient>
+          <radialGradient id="pl-yolk" cx=".45" cy=".4" r=".6">
+            <stop offset="0" stop-color="#FFE08A"/><stop offset=".6" stop-color="#FFB81C"/><stop offset="1" stop-color="#FF6A1F"/>
+          </radialGradient>
+        </defs>
+        <circle class="preloader__yolk" cx="60" cy="88" r="26" fill="url(#pl-yolk)"/>
+        <path class="preloader__top" d="M60 6C34 6 12 44 12 78 L24 70 L36 82 L48 68 L60 82 L72 68 L84 82 L96 70 L108 78C108 44 86 6 60 6Z" fill="url(#pl-shell)"/>
+        <path class="preloader__bottom" d="M12 78C12 118 34 144 60 144S108 118 108 78 L96 70 L84 82 L72 68 L60 82 L48 68 L36 82 L24 70Z" fill="url(#pl-shell)"/>
+      </svg>
+    </div>
+    <div class="preloader__meta">
+      <span class="preloader__brand">GreenNest</span>
+      <span class="preloader__count"><span id="preloaderCount">0</span>%</span>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NEST BAR (NAVIGATION) ============ -->
+  <header class="nestbar" id="nestbar">
+    <div class="nestbar__shell">
+      <a href="#home" class="brand" aria-label="GreenNest home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD25E"/><stop offset="1" stop-color="#FF6A1F"/></linearGradient></defs>
+            <path d="M24 5c-8.5 0-15 11.8-15 21.5C9 35 15.7 42 24 42s15-7 15-15.5C39 16.8 32.5 5 24 5z" fill="url(#bm)"/>
+            <path d="M10.5 31.5c3.8 4.2 8.3 6.2 13.5 6.2s9.7-2 13.5-6.2" stroke="#06110D" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M14 36.5c3 2.4 6.4 3.6 10 3.6s7-1.2 10-3.6" stroke="#06110D" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/>
+            <path d="M24 13c2.6 2.2 3.8 5 3.4 8.4-2.9-.4-4.9-2-6-4.8" fill="#0F3B26"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">GreenNest</span>
+          <span class="brand__sub"><span class="brand__sub-track" id="sectionLabel"><span>Poultry Farm</span></span></span>
+        </span>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary">
+        <span class="navlinks__yolk" aria-hidden="true"></span>
+        <a href="#home" class="navlink is-active" data-section="home"><span class="roll" data-text="Home">Home</span></a>
+        <a href="#about" class="navlink" data-section="about"><span class="roll" data-text="About">About</span></a>
+        <a href="#technology" class="navlink" data-section="technology"><span class="roll" data-text="Our Farm">Our Farm</span></a>
+        <button class="navlink navlink--mega" aria-expanded="false" aria-controls="megaMenu" data-section="services"><span class="roll" data-text="Services">Services</span>
+          <svg class="navlink__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a href="#pricing" class="navlink" data-section="pricing"><span class="roll" data-text="Shop">Shop</span></a>
+        <a href="#gallery" class="navlink" data-section="gallery"><span class="roll" data-text="Gallery">Gallery</span></a>
+        <a href="#contact" class="navlink" data-section="contact"><span class="roll" data-text="Contact">Contact</span></a>
+      </nav>
+
+      <div class="nestbar__actions">
+        <div class="livechip" aria-label="Live farm status" role="status">
+          <span class="livechip__pulse" aria-hidden="true"></span>
+          <span class="livechip__label">Live</span>
+          <span class="livechip__ticker" aria-live="off">
+            <span class="livechip__track" id="liveTrack">
+              <span>House A · <b data-live="temp">27.4</b>°C</span>
+              <span><b data-live="eggs">12,480</b> eggs today</span>
+              <span>Biosecurity <b>99.9%</b></span>
+              <span>Humidity <b data-live="hum">62</b>%</span>
+            </span>
+          </span>
+        </div>
+        <button class="iconbtn" id="cmdkBtn" aria-label="Search (Ctrl K)" data-cursor="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <kbd class="iconbtn__kbd">⌘K</kbd>
+        </button>
+        <button class="iconbtn iconbtn--cart" id="cartBtn" aria-label="Open basket" data-cursor="Basket">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 10.2A2 2 0 0 1 16.6 20H7.4a2 2 0 0 1-2-1.8L4 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="iconbtn__badge" id="cartCount">0</span>
+        </button>
+        <a href="#contact" class="btn btn--yolk btn--sm nestbar__cta magnetic js-quote" data-cursor="Let's talk">
+          <span class="btn__shine" aria-hidden="true"></span>
+          <span>Get a Quote</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+
+      <span class="nestbar__progress" aria-hidden="true"><span id="scrollProgress"></span></span>
+    </div>
+
+    <!-- Mega menu -->
+    <div class="mega" id="megaMenu" role="region" aria-label="Services menu">
+      <div class="mega__inner">
+        <div class="mega__intro">
+          <span class="eyebrow">What we offer</span>
+          <p class="mega__title">From our nest<br/><em>to your table.</em></p>
+          <a href="#services" class="link-arrow">All services <svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        </div>
+        <div class="mega__grid">
+          <a href="#services" class="mega__item" data-cursor="Explore"><img src="assets/img/svc-meat.jpg" alt="" loading="lazy" /><span><b>Fresh Chicken Meat</b><small>Same-day processed, cold-chain</small></span></a>
+          <a href="#eggs" class="mega__item" data-cursor="Explore"><img src="assets/img/svc-eggs.jpg" alt="" loading="lazy" /><span><b>Premium Eggs</b><small>Graded &amp; candled daily</small></span></a>
+          <a href="#services" class="mega__item" data-cursor="Explore"><img src="assets/img/svc-feed.jpg" alt="" loading="lazy" /><span><b>Quality Feeds</b><small>Balanced, stage-by-stage</small></span></a>
+          <a href="#services" class="mega__item" data-cursor="Explore"><img src="assets/img/svc-chicks.jpg" alt="" loading="lazy" /><span><b>Live Chicks</b><small>Vaccinated day-old chicks</small></span></a>
+        </div>
+        <a href="#pricing" class="mega__feature" data-cursor="Shop">
+          <span class="tag tag--yolk">Most popular</span>
+          <b>Business Pack</b>
+          <span class="mega__price">₦35,000<small>/month</small></span>
+          <span class="mega__feature-cta">See plans →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mmenu" id="mobileMenu" aria-hidden="true">
+    <div class="mmenu__bg"></div>
+    <div class="mmenu__inner">
+      <nav class="mmenu__links" aria-label="Mobile">
+        <a href="#home"><i>01</i>Home</a>
+        <a href="#about"><i>02</i>About</a>
+        <a href="#services"><i>03</i>Services</a>
+        <a href="#technology"><i>04</i>Our Farm</a>
+        <a href="#pricing"><i>05</i>Shop</a>
+        <a href="#gallery"><i>06</i>Gallery</a>
+        <a href="#contact"><i>07</i>Contact</a>
+      </nav>
+      <div class="mmenu__foot">
+        <div class="mmenu__live"><span class="livechip__pulse"></span> Live · <b data-live="eggs">12,480</b> eggs collected today</div>
+        <a href="tel:+2348031234567">+234 803 123 4567</a>
+        <a href="mailto:info@greennestfarm.com">info@greennestfarm.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="smooth">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" data-label="Poultry Farm">
+      <div class="hero__sky" aria-hidden="true"><span class="hero__sun"></span><span class="hero__stars"></span></div>
+      <canvas class="hero__canvas" id="heroCanvas" aria-label="3D animation: a hen walks to her nest, lays eggs, and the eggs hatch into chicks"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="pill hero__eyebrow"><span class="pill__dot"></span>Nigeria's No.1 Smart Poultry Farm</span>
+          <h1 class="hero__title">
+            <span class="line"><span class="word">Healthy</span> <span class="word">Birds.</span></span>
+            <span class="line"><span class="word">Fresh</span> <span class="word">Eggs.</span></span>
+            <span class="line line--serif"><span class="word">Better</span> <span class="word">Tomorrow.</span></span>
+          </h1>
+          <p class="hero__lead">We raise healthy chickens, produce premium eggs and supply quality poultry products for your family and business — naturally, safely, professionally.</p>
+          <div class="hero__ctas">
+            <a href="#about" class="btn btn--yolk magnetic" data-cursor="Explore">
+              <span class="btn__shine" aria-hidden="true"></span>
+              <span>Explore Our Farm</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn--ghost js-film" data-cursor="Play">
+              <span class="playring"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
+              <span>Watch Video</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lifecycle" aria-label="Life cycle animation stages">
+          <div class="lifecycle__head">
+            <span class="lifecycle__title">Life cycle</span>
+            <span class="lifecycle__day" id="lifeDay">Day 00</span>
+          </div>
+          <ol class="lifecycle__steps" id="lifeSteps">
+            <li class="is-active"><i>01</i><span>Arrive</span><b><s></s></b></li>
+            <li><i>02</i><span>Lay</span><b><s></s></b></li>
+            <li><i>03</i><span>Hatch</span><b><s></s></b></li>
+            <li><i>04</i><span>Thrive</span><b><s></s></b></li>
+          </ol>
+        </div>
+
+        <p class="hero__script" aria-hidden="true">Farm Fresh.<br/>Always!</p>
+      </div>
+
+      <div class="container">
+        <div class="stats" id="stats">
+          <div class="stat"><span class="stat__icon"><svg viewBox="0 0 32 32"><path d="M9 21c-3-1-4.5-4-3.5-7 1.3-3.8 6.3-5.2 9.5-2.6 1.2-3.4 4-5.4 7-5.4 1.4 0 2.5.4 3.3 1.1l-2.3 1.4c1.3 1.2 2 2.8 2 4.6 0 6-5.2 10.9-11.5 10.9-1.7 0-3.2-.4-4.5-1z" fill="currentColor"/><path d="M12 25l-1 3M17 25.5V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="stat__num" data-count="50" data-suffix="K+">0</span><span class="stat__label">Healthy birds</span></div>
+          <div class="stat"><span class="stat__icon"><svg viewBox="0 0 32 32"><path d="M16 3c-5.6 0-10 9-10 16a10 10 0 0 0 20 0c0-7-4.4-16-10-16z" fill="currentColor"/></svg></span><span class="stat__num" data-count="1" data-suffix="M+">0</span><span class="stat__label">Eggs monthly</span></div>
+          <div class="stat"><span class="stat__icon"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-4.7 12.3-11 14-6.3-1.7-11-7-11-14V7z" fill="currentColor"/><path d="M11 16l3.5 3.5L21 13" fill="none" stroke="#06110D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="stat__num" data-count="99.9" data-decimals="1" data-suffix="%">0</span><span class="stat__label">Biosecurity rate</span></div>
+          <div class="stat"><span class="stat__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="currentColor"/><path d="M10.5 18.5c1.3 2.3 3.2 3.5 5.5 3.5s4.2-1.2 5.5-3.5" fill="none" stroke="#06110D" stroke-width="2.2" stroke-linecap="round"/><circle cx="11.8" cy="13" r="1.7" fill="#06110D"/><circle cx="20.2" cy="13" r="1.7" fill="#06110D"/></svg></span><span class="stat__num" data-count="100" data-suffix="%">0</span><span class="stat__label">Customer satisfaction</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Our promises">
+      <div class="marquee__row" data-speed="1">
+        <div class="marquee__track">
+          <span>Farm Fresh</span><i>✦</i><span class="o">Biosecure</span><i>✦</i><span>Vaccinated Flocks</span><i>✦</i><span class="o">Delivered Nationwide</span><i>✦</i><span>Graded Daily</span><i>✦</i><span class="o">Ethically Raised</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" data-label="Services">
+      <div class="container services__grid">
+        <header class="services__head">
+          <span class="eyebrow reveal-up">Our services</span>
+          <h2 class="h2 split">What We <em>Offer</em></h2>
+          <p class="lead reveal-up">From farm to your table, we deliver quality and trust in every product.</p>
+          <a href="#pricing" class="btn btn--yolk btn--sm magnetic reveal-up" data-cursor="Shop"><span class="btn__shine"></span><span>View All Services</span><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        </header>
+        <div class="cards">
+          <article class="card tilt" data-cursor="View">
+            <div class="card__media"><img src="assets/img/svc-meat.jpg" alt="Fresh raw chicken cuts on a board" loading="lazy" /></div>
+            <span class="card__idx">01</span>
+            <div class="card__body">
+              <h3>Fresh Chicken Meat</h3><p>Tender, healthy &amp; hygienic.</p>
+              <div class="card__foot">
+                <button class="card__add" data-add="Fresh Chicken Meat" aria-label="Add Fresh Chicken Meat to basket"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <a href="#pricing" class="card__go" aria-label="Shop Fresh Chicken Meat"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+            <span class="card__glare" aria-hidden="true"></span>
+          </article>
+          <article class="card tilt" data-cursor="View">
+            <div class="card__media"><img src="assets/img/svc-eggs.jpg" alt="Brown farm eggs in a carton" loading="lazy" /></div>
+            <span class="card__idx">02</span>
+            <div class="card__body">
+              <h3>Premium Eggs</h3><p>Nutritious &amp; farm fresh.</p>
+              <div class="card__foot">
+                <button class="card__add" data-add="Premium Eggs (crate)" aria-label="Add Premium Eggs to basket"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <a href="#pricing" class="card__go" aria-label="Shop Premium Eggs"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+            <span class="card__glare" aria-hidden="true"></span>
+          </article>
+          <article class="card tilt" data-cursor="View">
+            <div class="card__media"><img src="assets/img/svc-feed.jpg" alt="Grain used in poultry feed" loading="lazy" /></div>
+            <span class="card__idx">03</span>
+            <div class="card__body">
+              <h3>Quality Feeds</h3><p>For healthy growth.</p>
+              <div class="card__foot">
+                <button class="card__add" data-add="Quality Feeds (bag)" aria-label="Add Quality Feeds to basket"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <a href="#pricing" class="card__go" aria-label="Shop Quality Feeds"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+            <span class="card__glare" aria-hidden="true"></span>
+          </article>
+          <article class="card tilt" data-cursor="View">
+            <div class="card__media"><img src="assets/img/svc-chicks.jpg" alt="Day-old yellow chicks" loading="lazy" /></div>
+            <span class="card__idx">04</span>
+            <div class="card__body">
+              <h3>Live Chicks</h3><p>For your farm business.</p>
+              <div class="card__foot">
+                <button class="card__add" data-add="Day-old Chicks (box)" aria-label="Add Live Chicks to basket"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <a href="#pricing" class="card__go" aria-label="Shop Live Chicks"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+            <span class="card__glare" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-label="About Us">
+      <div class="container about__grid">
+        <div class="about__media">
+          <div class="about__frame parallax-wrap">
+            <img class="parallax-img" src="assets/img/about-house.jpg" alt="Inside a clean, modern poultry house" loading="lazy" />
+            <button class="about__play js-film" aria-label="Play the GreenNest film" data-cursor="Play">
+              <svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z" fill="currentColor"/></svg>
+              <span class="about__play-ring"></span>
+            </button>
+          </div>
+          <div class="about__badge">
+            <svg class="about__badge-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="badgeCircle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+              <text><textPath href="#badgeCircle">TRUSTED BY THOUSANDS • FARM FRESH • BIOSECURE • </textPath></text>
+            </svg>
+            <span class="about__badge-core"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-4.7 12.3-11 14-6.3-1.7-11-7-11-14V7z" fill="currentColor"/><path d="M11 16l3.5 3.5L21 13" fill="none" stroke="#06110D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="about__float">
+            <img src="assets/img/about-hen.jpg" alt="A healthy hen close up" loading="lazy" />
+          </div>
+        </div>
+        <div class="about__copy">
+          <span class="eyebrow reveal-up">About GreenNest</span>
+          <h2 class="h2 split">Leading the Future of <em>Poultry Farming</em></h2>
+          <p class="lead reveal-up">At GreenNest Poultry Farm, we combine modern farming techniques with nature's best practices to deliver healthy poultry products. Our commitment is simple — quality, hygiene and customer satisfaction.</p>
+          <ul class="checks">
+            <li class="reveal-up"><span class="check"></span><div><b>Modern &amp; biosecure farm</b><small>Controlled access, clean water, strict hygiene protocols.</small></div></li>
+            <li class="reveal-up"><span class="check"></span><div><b>Healthy &amp; nutritious products</b><small>Balanced feed, vaccinated flocks, daily health checks.</small></div></li>
+            <li class="reveal-up"><span class="check"></span><div><b>Reliable supply nationwide</b><small>Cold-chain logistics to homes, shops and restaurants.</small></div></li>
+          </ul>
+          <div class="about__ctas reveal-up">
+            <a href="#technology" class="btn btn--outline magnetic" data-cursor="Read">Learn More<svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+            <p class="about__sig">Good food,<br/>good health.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EGGS (3D) ============ -->
+    <section class="eggs" id="eggs" data-label="Farm Fresh Eggs">
+      <div class="eggs__pin">
+        <div class="container eggs__grid">
+          <div class="eggs__stage">
+            <canvas id="eggCanvas" aria-label="3D egg opening to reveal its golden yolk"></canvas>
+            <div class="eggs__callout c1"><b>6g</b><span>Protein per egg</span></div>
+            <div class="eggs__callout c2"><b>13</b><span>Essential nutrients</span></div>
+            <div class="eggs__callout c3"><b>A · D · B12</b><span>Vitamins inside</span></div>
+            <div class="eggs__callout c4"><b>24h</b><span>Nest to pack</span></div>
+            <div class="eggs__badge"><span class="check check--dark"></span>100% Natural &amp; Fresh</div>
+            <p class="eggs__hint">Scroll to crack it open</p>
+          </div>
+          <div class="eggs__copy">
+            <span class="eyebrow eyebrow--dark reveal-up">Farm fresh goodness</span>
+            <h2 class="h2 h2--dark split">The Perfect Choice for <em>Your Family</em></h2>
+            <p class="lead lead--dark reveal-up">Our eggs are rich in nutrition, free from harmful chemicals, and laid with care by hens that live well.</p>
+            <ul class="eggs__benefits">
+              <li class="reveal-up"><span class="check check--dark"></span>High protein</li>
+              <li class="reveal-up"><span class="check check--dark"></span>Cholesterol friendly</li>
+              <li class="reveal-up"><span class="check check--dark"></span>Naturally fresh</li>
+            </ul>
+            <div class="eggs__ctas reveal-up">
+              <button class="btn btn--ink magnetic" data-add="Premium Eggs (crate)" data-cursor="Add"><span>Order Now</span><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+              <span class="eggs__price">from <b>₦4,200</b> / crate of 30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGY ============ -->
+    <section class="section tech" id="technology" data-label="Our Technology">
+      <div class="container tech__grid">
+        <div class="tech__copy">
+          <span class="eyebrow reveal-up">Our technology</span>
+          <h2 class="h2 split">Smart Farming. <em>Maximum Productivity.</em></h2>
+          <p class="lead reveal-up">We use modern farming technology to ensure better health, higher productivity and consistent quality all year round.</p>
+          <ul class="checks checks--compact">
+            <li class="reveal-up"><span class="check"></span><div><b>Automated feeding &amp; watering</b></div></li>
+            <li class="reveal-up"><span class="check"></span><div><b>Optimal climate control</b></div></li>
+            <li class="reveal-up"><span class="check"></span><div><b>Advanced health monitoring</b></div></li>
+          </ul>
+          <a href="#process" class="btn btn--light magnetic reveal-up" data-cursor="Discover">Discover Our Farm<svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        </div>
+
+        <div class="dash" id="dash">
+          <div class="dash__scan">
+            <img src="assets/img/tech-house.jpg" alt="Poultry house monitored by sensors" loading="lazy" />
+            <span class="dash__sweep" aria-hidden="true"></span>
+            <span class="dash__grid" aria-hidden="true"></span>
+            <span class="dash__box b1"><i>Flock A</i><b>98.6% healthy</b></span>
+            <span class="dash__box b2"><i>Feeder 03</i><b>Level OK</b></span>
+            <span class="dash__head"><span class="livechip__pulse"></span>HOUSE A · LAYERS · LIVE</span>
+          </div>
+          <div class="dash__panel dash__temp">
+            <span class="dash__label">Temperature</span>
+            <div class="gauge">
+              <svg viewBox="0 0 120 70"><path class="gauge__bg" d="M10 62a50 50 0 0 1 100 0"/><path class="gauge__val" d="M10 62a50 50 0 0 1 100 0"/></svg>
+              <b><span data-live="temp">27.4</span>°C</b>
+            </div>
+            <small>Optimal · 26–29°C</small>
+          </div>
+          <div class="dash__panel dash__chart">
+            <span class="dash__label">Egg output · 7 days</span>
+            <svg viewBox="0 0 240 80" class="spark" preserveAspectRatio="none">
+              <defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB81C" stop-opacity=".45"/><stop offset="1" stop-color="#FFB81C" stop-opacity="0"/></linearGradient></defs>
+              <path class="spark__fill" d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14 L240 80 L0 80Z" fill="url(#sparkFill)"/>
+              <path class="spark__line" d="M0 58 L40 50 L80 54 L120 36 L160 40 L200 22 L240 14" fill="none"/>
+              <circle class="spark__dot" cx="240" cy="14" r="4"/>
+            </svg>
+            <b class="dash__big"><span data-live="eggs">12,480</span><small> today</small></b>
+          </div>
+          <div class="dash__panel dash__bars">
+            <span class="dash__label">Feed silo</span>
+            <div class="bars"><i style="--v:.78"></i><i style="--v:.64"></i><i style="--v:.9"></i><i style="--v:.55"></i></div>
+            <small>4 silos · auto-refill on</small>
+          </div>
+          <div class="dash__seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V14M12 24V9M18 24v-7M24 24V5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Smart Farm</b><small>Smart Results</small></div>
+          <div class="dash__panel dash__hum">
+            <span class="dash__label">Humidity</span>
+            <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="ring__bg"/><circle cx="32" cy="32" r="26" class="ring__val"/></svg><b><span data-live="hum">62</span>%</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS (horizontal) ============ -->
+    <section class="process" id="process" data-label="Our Process">
+      <div class="process__pin">
+        <header class="container process__head">
+          <span class="eyebrow reveal-up">The journey</span>
+          <h2 class="h2 split">From Our Nest <em>to Your Table</em></h2>
+        </header>
+        <div class="process__track">
+          <div class="process__line"><span></span></div>
+          <article class="step"><div class="step__media"><img src="assets/img/step-hatch.jpg" alt="Eggs in an incubator" loading="lazy" /></div><span class="step__num">01</span><h3>Hatch</h3><p>Climate-controlled incubators give every chick a strong, healthy start.</p></article>
+          <article class="step"><div class="step__media"><img src="assets/img/step-nurture.jpg" alt="Young chicks under warm light" loading="lazy" /></div><span class="step__num">02</span><h3>Nurture</h3><p>Balanced feed, clean water and space to grow — every single day.</p></article>
+          <article class="step"><div class="step__media"><img src="assets/img/step-protect.jpg" alt="Healthy hens in a clean poultry house" loading="lazy" /></div><span class="step__num">03</span><h3>Protect</h3><p>Vaccination schedules, health checks and strict biosecurity.</p></article>
+          <article class="step"><div class="step__media"><img src="assets/img/step-harvest.jpg" alt="Fresh eggs being collected" loading="lazy" /></div><span class="step__num">04</span><h3>Harvest</h3><p>Eggs are collected, candled and graded within hours of laying.</p></article>
+          <article class="step"><div class="step__media"><img src="assets/img/step-deliver.jpg" alt="Eggs packed in trays ready for delivery" loading="lazy" /></div><span class="step__num">05</span><h3>Deliver</h3><p>Cold-chain delivery to homes, shops and restaurants nationwide.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section testi" id="testimonials" data-label="Testimonials">
+      <div class="container">
+        <header class="testi__head">
+          <div class="testi__titles">
+            <span class="eyebrow eyebrow--center reveal-up">Testimonials</span>
+            <h2 class="h2 split">What Our <em>Customers Say</em></h2>
+          </div>
+          <div class="testi__score reveal-up">
+            <b>4.9</b>
+            <div><span class="stars" aria-label="5 stars">★★★★★</span><small>Average customer rating</small></div>
+          </div>
+        </header>
+        <div class="testi__viewport" data-cursor="Drag">
+          <div class="testi__track" id="testiTrack">
+            <figure class="quote"><span class="quote__mark">“</span><blockquote>GreenNest eggs are the freshest I've ever had. My family loves them!</blockquote><figcaption><span class="avatar" style="--h:32">AI</span><span><b>Mrs. Ada Ibe</b><small>Home customer · Lagos</small></span><span class="stars">★★★★★</span></figcaption></figure>
+            <figure class="quote"><span class="quote__mark">“</span><blockquote>Reliable, healthy and affordable. I always order from GreenNest.</blockquote><figcaption><span class="avatar" style="--h:150">CO</span><span><b>Mr. Chinedu Okafor</b><small>Business customer · Enugu</small></span><span class="stars">★★★★★</span></figcaption></figure>
+            <figure class="quote"><span class="quote__mark">“</span><blockquote>Their chicken is top-notch. Highly recommended!</blockquote><figcaption><span class="avatar" style="--h:12">JE</span><span><b>Mrs. Joy Emmanuel</b><small>Home customer · Abuja</small></span><span class="stars">★★★★★</span></figcaption></figure>
+            <figure class="quote"><span class="quote__mark">“</span><blockquote>Our restaurant gets the same quality every week. Deliveries are always on time.</blockquote><figcaption><span class="avatar" style="--h:200">TA</span><span><b>Tunde A.</b><small>Restaurant owner · Ibadan</small></span><span class="stars">★★★★★</span></figcaption></figure>
+            <figure class="quote"><span class="quote__mark">“</span><blockquote>The day-old chicks arrived active and healthy. Great start for my farm.</blockquote><figcaption><span class="avatar" style="--h:90">HM</span><span><b>Hauwa M.</b><small>Poultry farmer · Kaduna</small></span><span class="stars">★★★★★</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="testi__ctrl">
+          <button class="roundbtn" id="testiPrev" aria-label="Previous testimonial"><svg viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="testi__dots" id="testiDots"></div>
+          <button class="roundbtn" id="testiNext" aria-label="Next testimonial"><svg viewBox="0 0 20 20"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section pricing" id="pricing" data-label="Plans &amp; Shop">
+      <div class="container">
+        <div class="pricing__grid">
+        <header class="pricing__head">
+          <span class="eyebrow reveal-up">Our plans</span>
+          <h2 class="h2 split">Choose Your <em>Plan</em></h2>
+          <p class="lead reveal-up">Flexible options for individuals, businesses and farmers. Subscribe and save — cancel any time.</p>
+          <div class="switch reveal-up" role="group" aria-label="Billing">
+            <button class="switch__opt is-on" data-billing="once">One-off</button>
+            <button class="switch__opt" data-billing="sub">Subscribe <em>−10%</em></button>
+            <span class="switch__thumb" aria-hidden="true"></span>
+          </div>
+          <button class="btn btn--outline btn--sm magnetic reveal-up js-quote" data-cursor="Let's talk">Contact Us<svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="plans">
+          <article class="plan spot">
+            <div class="plan__icon"><svg viewBox="0 0 32 32"><path d="M5 14l11-9 11 9v13H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 27v-7h6v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <h3>Family Pack</h3><p class="plan__for">Perfect for households</p>
+            <div class="plan__price"><span class="cur">₦</span><b data-once="7,500" data-sub="6,750">7,500</b><span class="per" data-once="/pack" data-sub="/week">/pack</span></div>
+            <ul><li>1 crate of eggs (30)</li><li>1 whole dressed chicken</li><li>Free delivery in city</li></ul>
+            <button class="btn btn--outline btn--block" data-add="Family Pack">Order Now</button>
+          </article>
+          <article class="plan plan--hot spot">
+            <span class="plan__ribbon">Most popular</span>
+            <div class="plan__icon"><svg viewBox="0 0 32 32"><path d="M4 11l6 5 6-9 6 9 6-5-2 14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+            <h3>Business Pack</h3><p class="plan__for">For shops, eateries &amp; caterers</p>
+            <div class="plan__price"><span class="cur">₦</span><b data-once="35,000" data-sub="31,500">35,000</b><span class="per">/month</span></div>
+            <ul><li>5 kg chicken cuts weekly</li><li>5 crates of eggs (150)</li><li>Priority delivery slot</li><li>Dedicated account manager</li></ul>
+            <button class="btn btn--yolk btn--block magnetic" data-add="Business Pack"><span class="btn__shine"></span><span>Order Now</span></button>
+          </article>
+          <article class="plan spot">
+            <div class="plan__icon"><svg viewBox="0 0 32 32"><path d="M4 26h24M7 26V12l9-6 9 6v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 26v-8h6v8M11 14h10" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            <h3>Farm Partner</h3><p class="plan__for">For large buyers &amp; distributors</p>
+            <div class="plan__price plan__price--custom"><b>Custom</b><span class="per">pricing</span></div>
+            <ul><li>Bulk eggs, birds &amp; chicks</li><li>Flexible contracts</li><li>Dedicated logistics support</li></ul>
+            <button class="btn btn--outline btn--block js-quote">Talk to Us</button>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section gallery" id="gallery" data-label="Gallery">
+      <div class="container">
+        <header class="gallery__head">
+          <div>
+            <span class="eyebrow reveal-up">Our gallery</span>
+            <h2 class="h2 split">Our Farm <em>in Action</em></h2>
+            <p class="lead reveal-up">See the care, quality and innovation behind our success.</p>
+          </div>
+          <button class="btn btn--yolk btn--sm magnetic reveal-up js-gallery-all" data-cursor="View"><span class="btn__shine"></span><span>View More Photos</span><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </header>
+      </div>
+      <div class="strip" data-cursor="Drag">
+        <div class="strip__track">
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-1.jpg" alt="Free-range mornings" loading="lazy" /><figcaption>Free-range mornings</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-2.jpg" alt="Mother &amp; chicks" loading="lazy" /><figcaption>Mother &amp; chicks</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-3.jpg" alt="Fresh this morning" loading="lazy" /><figcaption>Fresh this morning</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-4.jpg" alt="Proud rooster" loading="lazy" /><figcaption>Proud rooster</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-5.jpg" alt="Feeding time" loading="lazy" /><figcaption>Feeding time</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-7.jpg" alt="Healthy layers" loading="lazy" /><figcaption>Healthy layers</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-6.jpg" alt="Morning patrol" loading="lazy" /><figcaption>Morning patrol</figcaption></figure>
+<figure class="strip__item" data-cursor="Open"><img src="assets/img/gal-8.jpg" alt="Golden grain" loading="lazy" /><figcaption>Golden grain</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" data-label="FAQ">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <span class="eyebrow reveal-up">Good questions</span>
+          <h2 class="h2 split">Everything you <em>need to know</em></h2>
+          <div class="faq__card reveal-up">
+            <b>Still curious?</b>
+            <p>Our farm team replies within minutes on WhatsApp.</p>
+            <a href="#contact" class="link-arrow">Chat with us <svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </div>
+        </div>
+        <div class="faq__list">
+          <details class="acc reveal-up" open><summary>Do you deliver nationwide?<i></i></summary><div class="acc__body"><p>Yes. We deliver within major cities in 24–48 hours using insulated cold-chain transport, and ship bulk orders to every state through trusted logistics partners.</p></div></details>
+          <details class="acc reveal-up"><summary>How fresh are your eggs?<i></i></summary><div class="acc__body"><p>Eggs are collected several times a day, candled, graded and packed the same day — most orders leave the farm within 24 hours of laying.</p></div></details>
+          <details class="acc reveal-up"><summary>How do you keep your birds healthy?<i></i></summary><div class="acc__body"><p>Strict biosecurity, vaccination schedules, clean water, balanced feed and daily health monitoring by our team and sensors.</p></div></details>
+          <details class="acc reveal-up"><summary>Can I buy day-old chicks in bulk?<i></i></summary><div class="acc__body"><p>Absolutely. We supply vaccinated broiler and layer day-old chicks in boxes of 50 and 100, with free starter guidance for new farmers.</p></div></details>
+          <details class="acc reveal-up"><summary>What payment methods do you accept?<i></i></summary><div class="acc__body"><p>Bank transfer, card payments and pay-on-delivery for eligible locations. Business accounts can request monthly invoicing.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA / CONTACT ============ -->
+    <section class="cta" id="contact" data-label="Contact">
+      <div class="container">
+        <div class="cta__band">
+          <img class="cta__bg" src="assets/img/cta-farm.jpg" alt="" loading="lazy" />
+          <div class="cta__shade"></div>
+          <span class="cta__icon"><svg viewBox="0 0 48 48"><path d="M24 5c-8.5 0-15 11.8-15 21.5C9 35 15.7 42 24 42s15-7 15-15.5C39 16.8 32.5 5 24 5z" fill="currentColor"/><path d="M17 26l5 5 9-10" fill="none" stroke="#FFB81C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cta__copy">
+            <h2 class="cta__title">Ready to Get <em>Started?</em></h2>
+            <p>Order today and experience the GreenNest difference.</p>
+          </div>
+          <div class="cta__actions">
+            <a href="tel:+2348031234567" class="cta__phone"><svg viewBox="0 0 24 24"><path d="M6.6 3h2.6l1.4 4-2 1.3a12 12 0 0 0 7 7l1.3-2 4 1.4v2.6A2.6 2.6 0 0 1 18.3 20 15.3 15.3 0 0 1 4 5.7 2.6 2.6 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>+234 803 123 4567</a>
+            <button class="btn btn--light magnetic js-quote" data-cursor="Let's talk">Contact Us<svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="brand brand--lg"><span class="brand__mark"><svg viewBox="0 0 48 48"><path d="M24 5c-8.5 0-15 11.8-15 21.5C9 35 15.7 42 24 42s15-7 15-15.5C39 16.8 32.5 5 24 5z" fill="url(#bm)"/><path d="M10.5 31.5c3.8 4.2 8.3 6.2 13.5 6.2s9.7-2 13.5-6.2" stroke="#06110D" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 36.5c3 2.4 6.4 3.6 10 3.6s7-1.2 10-3.6" stroke="#06110D" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M24 13c2.6 2.2 3.8 5 3.4 8.4-2.9-.4-4.9-2-6-4.8" fill="#0F3B26"/></svg></span><span class="brand__text"><span class="brand__name">GreenNest</span><span class="brand__sub">Poultry Farm</span></span></a>
+          <p>Healthy birds. Fresh eggs. Better tomorrow.</p>
+          <form class="news" onsubmit="event.preventDefault(); this.classList.add('is-done'); this.querySelector('input').value='';">
+            <input type="email" placeholder="Your email for farm news" aria-label="Email" required />
+            <button aria-label="Subscribe"><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <span class="news__ok">You're on the list ✓</span>
+          </form>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Quick links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+          <div><h4>Our products</h4><a href="#services">Chicken Meat</a><a href="#eggs">Fresh Eggs</a><a href="#services">Live Chicks</a><a href="#services">Poultry Feeds</a></div>
+          <div><h4>Contact us</h4><a href="tel:+2348031234567">+234 803 123 4567</a><a href="mailto:info@greennestfarm.com">info@greennestfarm.com</a><span>Nigeria</span></div>
+          <div><h4>Follow us</h4>
+            <div class="socials">
+              <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9a1 1 0 0 1 1-1z" fill="currentColor"/></svg></a>
+              <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+              <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21 8.2a2.6 2.6 0 0 0-1.8-1.9C17.6 6 12 6 12 6s-5.6 0-7.2.3A2.6 2.6 0 0 0 3 8.2 27 27 0 0 0 2.7 12 27 27 0 0 0 3 15.8a2.6 2.6 0 0 0 1.8 1.9C6.4 18 12 18 12 18s5.6 0 7.2-.3a2.6 2.6 0 0 0 1.8-1.9 27 27 0 0 0 .3-3.8 27 27 0 0 0-.3-3.8z" fill="currentColor"/><path d="M10 9.3v5.4l4.6-2.7z" fill="#06110D"/></svg></a>
+              <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 3c.3 2.3 1.7 3.8 4 4v3.1c-1.4 0-2.8-.4-4-1.2v6.3A5.8 5.8 0 1 1 10.7 9.4v3.2a2.7 2.7 0 1 0 2.7 2.6V3z" fill="currentColor"/></svg></a>
+              <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4h4.6l3.8 5.3L17 4h3l-6.3 7.3L20.5 20h-4.6l-4.2-5.8L6.6 20h-3l6.7-7.6z" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true"><span>GreenNest</span></div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> GreenNest Poultry Farm. All rights reserved.</span>
+        <a href="credits.html">Photo credits</a>
+        <span>Farm fresh, always. <span class="heart">♥</span></span>
+        <button class="totop" id="toTop" aria-label="Back to top"><svg viewBox="0 0 20 20"><path d="M10 15V5M6 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="cmdk__backdrop" data-close></div>
+    <div class="cmdk__panel">
+      <div class="cmdk__search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="cmdkInput" placeholder="Search the farm — sections, products, actions…" autocomplete="off" />
+        <kbd>esc</kbd>
+      </div>
+      <ul class="cmdk__list" id="cmdkList" role="listbox"></ul>
+      <div class="cmdk__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span>GreenNest command</span></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-label="Basket" aria-hidden="true">
+    <div class="drawer__backdrop" data-close></div>
+    <div class="drawer__panel">
+      <header><b>Your basket</b><button class="roundbtn" data-close aria-label="Close basket"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+      <ul class="drawer__list" id="drawerList"></ul>
+      <p class="drawer__empty">Your basket is empty — add something fresh.</p>
+      <button class="btn btn--yolk btn--block js-quote" data-close><span>Request delivery quote</span></button>
+    </div>
+  </aside>
+
+  <div class="film" id="film" role="dialog" aria-modal="true" aria-label="GreenNest film" hidden>
+    <div class="film__backdrop" data-close></div>
+    <div class="film__frame">
+      <video id="filmVideo" playsinline controls preload="none" poster="assets/img/film-poster.jpg"><source src="assets/video/greennest-film.mp4" type="video/mp4" /></video>
+      <button class="roundbtn film__close" data-close aria-label="Close film"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="quote-modal" id="quoteModal" role="dialog" aria-modal="true" aria-label="Request a quote" hidden>
+    <div class="quote-modal__backdrop" data-close></div>
+    <div class="quote-modal__panel">
+      <button class="roundbtn quote-modal__close" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span class="eyebrow">Get a quote</span>
+      <h3 class="quote-modal__title">Tell us what you <em>need</em></h3>
+      <p class="quote-modal__lead">We reply with prices and delivery options within minutes.</p>
+      <form class="qform" id="quoteForm" novalidate>
+            <div class="qform__row">
+              <label class="field"><input name="name" required placeholder=" " autocomplete="name" /><span>Your name</span></label>
+              <label class="field"><input name="phone" required placeholder=" " inputmode="tel" autocomplete="tel" /><span>Phone / WhatsApp</span></label>
+            </div>
+            <div class="chips" role="group" aria-label="What do you need?">
+              <label><input type="checkbox" name="need" value="Eggs" checked /><span>Eggs</span></label>
+              <label><input type="checkbox" name="need" value="Chicken" /><span>Chicken</span></label>
+              <label><input type="checkbox" name="need" value="Chicks" /><span>Day-old chicks</span></label>
+              <label><input type="checkbox" name="need" value="Feed" /><span>Feed</span></label>
+            </div>
+            <label class="field"><textarea name="msg" rows="3" placeholder=" "></textarea><span>Quantity, location, delivery date…</span></label>
+            <button class="btn btn--yolk btn--block magnetic" type="submit"><span class="btn__shine"></span><span class="qform__label">Get My Quote</span><svg viewBox="0 0 20 20"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <p class="qform__ok" role="status" aria-live="polite"></p>
+          </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

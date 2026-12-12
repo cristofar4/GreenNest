@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo credits — GreenNest Poultry Farm</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+    :root { --ink: #06110D; --moss: #0F271D; --yolk: #FFB81C; --shell: #F6EFE0; --muted: rgba(246,239,224,.62); --line: rgba(246,239,224,.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #153527, transparent 60%), var(--ink); color: var(--shell); font: 15px/1.6 "Manrope", system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 72px 24px 96px; }
+    a { color: var(--yolk); }
+    .back { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; text-decoration: none; margin-bottom: 40px; }
+    h1 { font: 800 clamp(40px, 6vw, 72px)/1 "Bricolage", sans-serif; letter-spacing: -.03em; margin: 0 0 16px; }
+    h1 em { font: italic 400 1.05em "Instrument Serif", serif; color: var(--yolk); }
+    p.lead { color: var(--muted); max-width: 640px; margin: 0 0 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    figure { margin: 0; background: var(--moss); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    figure img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    figcaption { padding: 14px 16px 16px; font-size: 13px; color: var(--muted); }
+    figcaption b { display: block; color: var(--shell); font-size: 14px; margin-bottom: 2px; }
+    h2 { font: 700 22px "Bricolage", sans-serif; margin: 56px 0 16px; }
+    .note { color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; margin-top: 56px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Back to GreenNest</a>
+  <h1>Photo <em>credits</em></h1>
+  <p class="lead">Every photograph on this site is a real photo by a real photographer. Thank you to the people who share their work freely. The 3D hen, nest, eggs and chicks in the hero and egg sections are rendered live in your browser. They are not photographs.</p>
+
+  <h2>Unsplash</h2>
+  <p class="lead" style="margin-bottom:24px">Used under the <a href="https://unsplash.com/license">Unsplash License</a>. Where the photographer is known, they are named; every entry links to the original photo.</p>
+  <div class="grid" id="unsplash"></div>
+
+  <h2>Wikimedia Commons</h2>
+  <div class="grid">
+    <figure>
+      <img src="assets/img/svc-chicks.jpg" alt="Day-old chick" loading="lazy" />
+      <figcaption><b>Live Chicks (service card)</b>“1 day old chick hatchling 2.jpg”, Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:1_day_old_chick_hatchling_2.jpg">File page, author and licence</a>. Cropped.</figcaption>
+    </figure>
+  </div>
+
+  <p class="note">Fonts: Bricolage Grotesque, Manrope and Instrument Serif (SIL Open Font License). Libraries: three.js (MIT), GSAP (GreenSock standard licence), Lenis (MIT).</p>
+</main>
+<script>
+  const U = [
+    ["svc-meat", "Fresh Chicken Meat", "1604503468506-a8da13d82791"],
+    ["svc-eggs", "Premium Eggs", "1498654077810-12c21d4d6dc3"],
+    ["svc-feed", "Quality Feeds", "1574323347407-f5e1ad6d020b"],
+    ["about-hen", "About (frame)", "1472430023262-9a743f7570cb", "Stephen Mierendorf", "https://unsplash.com/photos/rR5WwO06VIM"],
+    ["about-house", "About (float)", "1569466593977-94ee7ed02ec9"],
+    ["tech-house", "Technology dashboard", "1547139586-290f086d2be2", "Christin Hume", "https://unsplash.com/photos/bWf18mAURWA"],
+    ["step-hatch", "Process: Hatch", "1587486913049-53fc88980cfc"],
+    ["step-nurture", "Process: Nurture", "1476916713558-2842194a8e49", "Jesse Schoff", "https://unsplash.com/photos/qVneOrTN06c"],
+    ["step-harvest", "Process: Harvest", "1572497697634-3c1ad101c23a", "Lucas Mendes", "https://unsplash.com/photos/F4PZ1HhQ5_U"],
+    ["step-deliver", "Process: Deliver", "1506976785307-8732e854ad03"],
+    ["gal-1", "Gallery", "1612170153139-6f881ff067e0"],
+    ["gal-2", "Gallery: mother &amp; chicks", "1579833105017-c8359cd0450b", "Travis Colbert", "https://unsplash.com/photos/5a7tezD_CTU"],
+    ["gal-3", "Gallery: fresh eggs", "1491524062933-cb0289261700"],
+    ["gal-4", "Gallery: rooster", "1462027076063-1ceabb252dbd", "Ashes Sitoula", "https://unsplash.com/photos/KdZvvyemkPM"],
+    ["gal-6", "Gallery: morning patrol", "1545879427-ae3f10bc7213", "CHUTTERSNAP", "https://unsplash.com/photos/K03EeiFqtps"],
+    ["gal-7", "Gallery: healthy layers", "1456363991276-4314420a791c", "Désirée Fawn", "https://unsplash.com/photos/5O38tlxKxBQ"],
+    ["cta-farm", "Call to action", "1500382017468-9049fed747ef"],
+    ["eggs-bowl", "Eggs", "1582722872445-44dc5f7e3c8f"],
+  ];
+  document.getElementById("unsplash").innerHTML = U.map(([f, use, id, who, page]) => `
+    <figure><img src="assets/img/${f}.jpg" alt="" loading="lazy" />
+      <figcaption><b>${use}</b>${who ? `Photo by ${who}` : "Unsplash photographer"} · <a href="${page || `https://images.unsplash.com/photo-${id}`}">original</a></figcaption>
+    </figure>`).join("");
+</script>
+</body>
+</html>
