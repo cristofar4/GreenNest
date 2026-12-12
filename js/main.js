@@ -296,22 +296,103 @@ try {
 } catch (err) { console.warn("WebGL unavailable", err); $("#lifecycle").classList.add("no-webgl"); }
 
 // ---------------------------------------------------------
-// HERO photo: push-in, breathing, scroll + mouse parallax, light motes
+// HERO real-photo story reel: Arrive -> Lay (21-day incubation) -> Hatch -> Thrive
 // ---------------------------------------------------------
-const heroImg = $(".hero__photo img");
-const heroScale = () => (innerWidth > 1100 ? 1.2 : 1.04);
-function breatheHero() {
-  gsap.set(heroImg, { clearProps: "filter" });
-  if (REDUCED) return;
-  gsap.to(heroImg, { scale: () => heroScale() * 1.05, duration: 16, ease: "sine.inOut", yoyo: true, repeat: -1 });
+const reelEl = $("#heroReel");
+const shots = $$(".reel__shot", reelEl), frames = shots.map((s) => $(".reel__frame", s));
+const heroSteps = $$("#heroSteps li"), heroDay = $("#heroDay");
+function layoutReel() {
+  const r = reelEl.getBoundingClientRect(), W = r.width, H = r.height, mob = innerWidth <= 1100;
+  shots.forEach((sh, i) => {
+    const ar = +sh.dataset.ar, [fx, fy] = sh.dataset.focus.split(" ").map(Number);
+    const [tx, ty, s] = (mob ? sh.dataset.m : sh.dataset.d).split(" ").map(Number);
+    const w = Math.max(W, H * ar) * s, h = w / ar;
+    const x = Math.min(0, Math.max(W - w, tx * W - fx * w)), y = Math.min(0, Math.max(H - h, ty * H - fy * h));
+    Object.assign(frames[i].style, { width: `${w}px`, height: `${h}px`, left: `${x}px`, top: `${y}px`, transformOrigin: `${fx * 100}% ${fy * 100}%` });
+    sh._fx = ((x + fx * w) / W) * 100; sh._fy = ((y + fy * h) / H) * 100;
+  });
+  reelEl.style.setProperty("--fx", `${shots[1]._fx}%`); reelEl.style.setProperty("--fy", `${shots[1]._fy}%`);
 }
-gsap.to(".hero__photo", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+layoutReel();
+addEventListener("resize", () => { layoutReel(); reel.invalidate(); });
+const TAGS = [
+  ["Meet the mothers", "Healthy, free-range laying hens"],
+  ["Laid fresh this morning", "Kept warm & safe for 21 days"],
+  ["Day 21 · Hatching", "New life breaks through the shell"],
+  ["Free-range flock", "Mother hen & 6 healthy chicks"],
+];
+const STAGE_T = [[0, 5.4], [5.4, 10.6], [10.6, 13.0], [13.0, 22]];
+let heroStage = -1, heroLastDay = -1;
+function onReel() {
+  const t = reel.time();
+  let st = STAGE_T.findIndex(([a, b]) => t >= a && t < b); if (st < 0) st = 3;
+  heroSteps.forEach((li, i) => {
+    li.classList.toggle("is-active", i === st); li.classList.toggle("is-done", i < st);
+    const [a, b] = STAGE_T[i]; li.querySelector("s").style.transform = `scaleX(${Math.min(1, Math.max(0, (t - a) / (b - a)))})`;
+  });
+  const day = t < 6.6 ? 0 : Math.round(1 + 20 * Math.min(1, (t - 6.6) / 3.8));
+  if (day !== heroLastDay) { heroDay.textContent = `Day ${String(day).padStart(2, "0")}`; heroLastDay = day; }
+  if (st !== heroStage) {
+    heroStage = st;
+    $("#heroTagT").textContent = TAGS[st][0]; $("#heroTagS").textContent = TAGS[st][1];
+    gsap.fromTo(".hero__tag", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out", overwrite: "auto" });
+  }
+}
+const [s1, s2, s3] = shots, [f1, f2, f3] = frames;
+const night = $(".reel__night", reelEl), flash = $(".reel__flash", reelEl);
+const warm = $(".reel__warm", reelEl), burst = $(".reel__burst", reelEl);
+const crack1 = $$(".reel__crack .c1", reelEl), crack2 = $$(".reel__crack .c2", reelEl);
+const reel = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: "none" }, onUpdate: onReel });
+const shake = (at, n = 6, amp = 3) => { for (let k = 0; k < n; k++) reel.to(f2, { x: k % 2 ? -amp : amp, y: k % 3 ? amp * 0.4 : -amp * 0.4, duration: 0.045 }, at + k * 0.045); reel.to(f2, { x: 0, y: 0, duration: 0.06 }, at + n * 0.045); };
+reel
+  // 01 Arrive
+  .set(s1, { autoAlpha: 1, zIndex: 3 }, 0).set([s2, s3], { autoAlpha: 0 }, 0)
+  .set([crack1, crack2], { strokeDashoffset: 1 }, 0).set(burst, { scale: 0, opacity: 0 }, 0).set(warm, { opacity: 0 }, 0)
+  .fromTo(f1, { scale: 1 }, { scale: 1.14, duration: 6.6, ease: "sine.inOut" }, 0)
+  // 02 Lay: an egg-shaped iris opens onto the nest
+  .set(s2, { autoAlpha: 1, zIndex: 4, clipPath: () => `ellipse(0% 0% at ${s2._fx}% ${s2._fy}%)` }, 5.0)
+  .to(s2, { clipPath: () => `ellipse(120% 150% at ${s2._fx}% ${s2._fy}%)`, duration: 1.4, ease: "expo.inOut" }, 5.0)
+  .fromTo(f2, { scale: 1.3 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 5.1)
+  .set(s1, { autoAlpha: 0 }, 6.5)
+  .set(s2, { clipPath: "none" }, 6.5)
+  // incubation: 21 days in 3.8s, day/night cycles, warmth on the egg, slow push-in
+  .to(f2, { scale: 1.5, duration: 4.4, ease: "sine.inOut" }, 6.6)
+  .to(warm, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 6.6);
+for (let k = 0; k < 3; k++) reel.to(night, { opacity: 0.62, duration: 0.6, ease: "sine.inOut" }, 6.75 + k * 1.25).to(night, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 7.35 + k * 1.25);
+// 03 Hatch: the shell cracks, then bursts into light
+shake(10.6, 6, 2.5);
+reel
+  .to(crack1, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 10.7)
+  .to(f2, { scale: 1.7, duration: 2.2, ease: "power1.in" }, 10.8)
+  .to(warm, { opacity: 0.4, duration: 0.6 }, 10.8);
+shake(11.45, 8, 3.5);
+reel
+  .to(crack2, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 11.5);
+shake(12.05, 10, 4.5);
+reel
+  .to(burst, { scale: 11, opacity: 1, duration: 0.75, ease: "expo.in" }, 12.2)
+  .to(flash, { opacity: 1, duration: 0.22, ease: "power2.in" }, 12.78)
+  // 04 Thrive
+  .set(s3, { autoAlpha: 1, zIndex: 5 }, 13.0).set(s2, { autoAlpha: 0 }, 13.0)
+  .to(flash, { opacity: 0, duration: 1.2, ease: "power2.out" }, 13.0)
+  .fromTo(f3, { scale: 1.16 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 13.0)
+  .to(f3, { scale: 1.07, duration: 6.2, ease: "sine.inOut" }, 15.4)
+  // loop back to the start with a slow dissolve
+  .set(s1, { zIndex: 6 }, 20.6).set(f1, { scale: 1 }, 20.6)
+  .fromTo(s1, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: "power2.inOut" }, 20.6)
+  .set({}, {}, 22);
+GN.reel = reel; GN.reelSeek = (t) => { reel.pause(); reel.seek(t, false); onReel(); };
+function startReel() {
+  if (REDUCED) { reel.progress(0.8).pause(); return; }
+  reel.play(0);
+  ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? reel.resume() : reel.pause()) });
+}
+gsap.to(".hero__reel", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 gsap.to(".hero__copy", { yPercent: -10, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "40% top", end: "bottom top", scrub: true } });
 if (!REDUCED && matchMedia("(pointer: fine)").matches) {
-  const px = gsap.quickTo(".hero__photo picture", "x", { duration: 1.4, ease: "power3.out" });
-  const py = gsap.quickTo(".hero__photo picture", "y", { duration: 1.4, ease: "power3.out" });
-  const gx = gsap.quickTo(".hero__tag", "x", { duration: 1.2, ease: "power3.out" });
-  $(".hero").addEventListener("pointermove", (e) => { const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5; px(-nx * 14); py(-ny * 10); gx(nx * 10); });
+  const px = gsap.quickTo(".reel__shot", "x", { duration: 1.4, ease: "power3.out" });
+  const py = gsap.quickTo(".reel__shot", "y", { duration: 1.4, ease: "power3.out" });
+  $(".hero").addEventListener("pointermove", (e) => { const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5; px(-nx * 14); py(-ny * 10); });
 }
 (() => {
   const cv = $("#heroMotes"), ctx = cv.getContext("2d");
@@ -358,14 +439,15 @@ function intro() {
     .to(".preloader__bottom", { y: 30, opacity: 0, duration: 0.5, ease: "power2.in" }, "<0.15")
     .to(".preloader__yolk", { scale: 40, duration: 0.9, ease: "expo.in" }, ">-0.05")
     .to(pre, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, ">-0.25")
-    .fromTo(heroImg, { scale: () => heroScale() * 1.16, filter: "saturate(1.06) contrast(1.05) blur(10px) brightness(.55)" }, { scale: () => heroScale(), filter: "saturate(1.06) contrast(1.05) blur(0px) brightness(1)", duration: 2.6, ease: "expo.out", onComplete: breatheHero }, "<0.1")
+    .add(startReel, "<0.05")
+    .fromTo(".hero__reel", { scale: 1.1, filter: "blur(12px) brightness(.5)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 2.4, ease: "expo.out", clearProps: "filter,scale" }, "<")
     .add(() => { document.body.classList.remove("is-loading"); lenis?.start(); }, "<0.2")
     .from(".nestbar__shell", { y: -100, opacity: 0, duration: 1.2 }, "<0.25")
     .from(".hero__eyebrow", { y: 20, opacity: 0 }, "<0.1")
     .from(".hero__title .word", { yPercent: 115, rotate: 4, duration: 1.3, stagger: 0.07 }, "<0.05")
     .from(".hero__lead", { y: 26, opacity: 0 }, "<0.45")
     .from(".hero__ctas > *", { y: 26, opacity: 0, stagger: 0.08 }, "<0.08")
-    .from(".hero__tag", { x: 30, opacity: 0, duration: 1.2 }, "<0.1")
+    .from(".lifecycle--hero", { x: 40, opacity: 0 }, "<0.1")
     .from(".hero__script", { opacity: 0, rotate: -20, scale: 0.8 }, "<0.1")
     .from(".stat", { y: 40, opacity: 0, stagger: 0.08 }, "<0.05")
     .add(countUp, "<");

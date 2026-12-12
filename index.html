@@ -158,17 +158,33 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" data-label="Poultry Farm">
-      <div class="hero__photo">
-        <picture>
-          <source media="(max-width: 720px)" srcset="assets/img/hero-sm.jpg" />
-          <img src="assets/img/hero.jpg" alt="A mother hen walking with her chicks across a sunlit farmyard" fetchpriority="high" decoding="async" />
-        </picture>
+      <div class="hero__reel" id="heroReel" aria-label="Real photo story: a hen arrives, lays an egg, the egg hatches, and the chicks thrive">
+        <figure class="reel__shot" data-ar="1.5" data-focus=".565 .34" data-d=".72 .38 1.18" data-m=".52 .4 1.2">
+          <div class="reel__frame"><img src="assets/img/hero-arrive.jpg" srcset="assets/img/hero-arrive-sm.jpg 1300w, assets/img/hero-arrive.jpg 2600w" sizes="(max-width: 720px) 260vw, 130vw" alt="Close-up portrait of a healthy brown laying hen" decoding="async" fetchpriority="high" /></div>
+        </figure>
+        <figure class="reel__shot" data-ar="2.383" data-focus=".501 .617" data-d=".68 .56 1" data-m=".5 .56 1">
+          <div class="reel__frame">
+            <img src="assets/img/hero-lay.jpg" srcset="assets/img/hero-lay-sm.jpg 1300w, assets/img/hero-lay.jpg 2600w" sizes="(max-width: 720px) 260vw, 130vw" alt="A freshly laid brown egg resting in a nest" decoding="async" />
+            <span class="reel__warm"></span>
+            <svg class="reel__crack" viewBox="0 0 2383 1000" preserveAspectRatio="none" aria-hidden="true">
+              <path class="c1" pathLength="1" d="M1032 604 L1052 598 L1067 614 L1082 591 L1104 607 L1125 588 L1143 618 L1167 598 L1182 616 L1199 597 L1227 611 L1252 596 L1267 608 L1293 594 L1317 612 L1344 590 L1356 617" />
+              <path class="c1 hl" pathLength="1" d="M1032 608 L1052 602 L1067 617 L1082 595 L1104 611 L1125 592 L1143 621 L1167 601 L1182 620 L1199 600 L1227 615 L1252 599 L1267 611 L1293 597 L1317 616 L1344 594 L1356 620" />
+              <path class="c2" pathLength="1" d="M1067 614 L1060 606 L1055 596 L1050 579 M1182 616 L1187 634 L1192 649 L1197 665 M1317 612 L1325 597 L1332 590 M1104 607 L1099 628 L1095 642" />
+            </svg>
+            <span class="reel__burst"></span>
+          </div>
+        </figure>
+        <figure class="reel__shot" data-ar="1.5" data-focus=".55 .5" data-d=".6 .55 1.2" data-m=".5 .55 1">
+          <div class="reel__frame"><img src="assets/img/hero-thrive.jpg" srcset="assets/img/hero-thrive-sm.jpg 1300w, assets/img/hero-thrive.jpg 2600w" sizes="(max-width: 720px) 260vw, 130vw" alt="A mother hen walking with her chicks across a sunlit farmyard" decoding="async" /></div>
+        </figure>
+        <span class="reel__night" aria-hidden="true"></span>
+        <span class="reel__flash" aria-hidden="true"></span>
       </div>
       <span class="hero__rays" aria-hidden="true"></span>
       <span class="hero__glow" aria-hidden="true"></span>
       <canvas class="hero__motes" id="heroMotes" aria-hidden="true"></canvas>
       <div class="hero__vignette" aria-hidden="true"></div>
-      <div class="hero__tag" aria-hidden="true"><span class="hero__tag-dot"></span><b>Free-range flock</b><small>Mother hen &amp; 6 healthy chicks</small></div>
+      
 
       <div class="container hero__inner">
         <div class="hero__copy">
@@ -192,6 +208,20 @@
           </div>
         </div>
 
+
+        <div class="hero__tag" aria-live="polite"><span class="hero__tag-dot"></span><b id="heroTagT">Meet the mothers</b><small id="heroTagS">Healthy, free-range laying hens</small></div>
+        <div class="lifecycle lifecycle--hero" aria-label="Life cycle story stages">
+          <div class="lifecycle__head">
+            <span class="lifecycle__title">Life cycle</span>
+            <span class="lifecycle__day" id="heroDay">Day 00</span>
+          </div>
+          <ol class="lifecycle__steps" id="heroSteps">
+              <li class="is-active"><i>01</i><span>Arrive</span><b><s></s></b></li>
+              <li><i>02</i><span>Lay</span><b><s></s></b></li>
+              <li><i>03</i><span>Hatch</span><b><s></s></b></li>
+              <li><i>04</i><span>Thrive</span><b><s></s></b></li>
+            </ol>
+        </div>
 
         <p class="hero__script" aria-hidden="true">Farm Fresh.<br/>Always!</p>
       </div>
