@@ -70,9 +70,9 @@ export function initEgg({ canvas, capture = false }) {
     camera.lookAt(0, 0.7 + open * 0.08, 0);
     renderer.render(scene, camera);
   }
-  function tick(now) { requestAnimationFrame(tick); if (visible || capture) render(now); }
+  function tick(now) { requestAnimationFrame(tick); if (visible) render(now); }
   resize(); window.addEventListener("resize", resize);
-  if (!capture && "IntersectionObserver" in window) new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
   else visible = true;
   requestAnimationFrame(tick);
   render(performance.now());

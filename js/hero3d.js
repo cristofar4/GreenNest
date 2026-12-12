@@ -292,7 +292,7 @@ export function initHero({ canvas, section, onStage, capture = false, layout = "
 
   resize();
   window.addEventListener("resize", resize);
-  if ("IntersectionObserver" in window && !capture) new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 }).observe(section);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0 }).observe(section);
   raf = requestAnimationFrame(tick);
   render(performance.now());
   return { renderer, scene, camera, resize, cam, seek: (s) => (offset = s - (performance.now() - t0) / 1000) };
